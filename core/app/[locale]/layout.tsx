@@ -20,8 +20,9 @@ import { ContainerQueryPolyfill } from '~/components/polyfills/container-query';
 import { scriptsTransformer } from '~/data-transformers/scripts-transformer';
 import { routing } from '~/i18n/routing';
 import { getToastNotification } from '~/lib/server-toast';
+import { MakeswiftProvider } from '~/lib/makeswift/provider';
 
-const RootLayoutMetadataQuery = graphql(
+const RootLayoutMetadataQuery = graphql(  
   `
     query RootLayoutMetadataQuery {
       site {
@@ -149,11 +150,19 @@ export default async function RootLayout({ params, children }: Props) {
               isCookieConsentEnabled={isCookieConsentEnabled}
               settings={rootData.data.site.settings}
             >
-              <Providers>
+              {/* <Providers>
                 {toastNotificationCookieData && (
                   <CookieNotifications {...toastNotificationCookieData} />
                 )}
                 {children}
+              </Providers> */}
+              <Providers>
+                <MakeswiftProvider previewMode={false}>
+                  {toastNotificationCookieData && (
+                    <CookieNotifications {...toastNotificationCookieData} />
+                  )}
+                  {children}
+                </MakeswiftProvider>
               </Providers>
             </AnalyticsProvider>
           </NuqsAdapter>
